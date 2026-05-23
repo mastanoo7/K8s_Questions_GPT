@@ -1,0 +1,27 @@
+# Kubernetes Networking Questions
+
+1. In a global ecommerce cluster, CoreDNS begins returning `SERVFAIL` for internal service names during peak traffic. How do you pinpoint whether the failure is caused by upstream DNS overload, cache exhaustion, or a misconfigured stub domain?
+2. A production network outage causes all ingress traffic to fail for a subset of namespaces while internal pod-to-pod communication remains healthy. Which networking components do you inspect first and how do you distinguish CNI path issues from ingress controller failures?
+3. A multi-AZ cluster experiences `Connection refused` from services behind a `LoadBalancer` type service after a rolling CNI plugin upgrade. What diagnostics do you run for iptables, routes, and node port connectivity?
+4. The NGINX ingress controller starts dropping TLS connections with `502` errors after a certificate renewal. How do you verify the certificate chain, SNI configuration, and upstream service health in a production environment?
+5. During a traffic surge, a critical service is intermittently unreachable and the Pod logs show only `503 Service Unavailable`. How do you evaluate ingress rules, backend readiness gates, and service endpoint churn?
+6. A phased rollout of network policies causes some tenants to lose access to shared logging services. What steps do you take to debug policy evaluation order, default deny behavior, and cross-namespace communication in production?
+7. You inherit a cluster where CNI IPAM is oversubscribing address pools and node podCIDR space is exhausted. How do you plan the remediation without causing service disruption or significant pod eviction?
+8. A service mesh ingress gateway begins to exceed connection limits and drop requests. How do you investigate Envoy listener exhaustion, upstream cluster configuration, and potential DDoS protection misconfiguration?
+9. A core service responds slowly after enabling HTTP/2 on the ingress. How do you isolate whether the issue is ingress config, backend app, or client-side connection reuse under enterprise load?
+10. Your cluster uses hostPort for legacy services, and node network isolation starts failing after applying a new Calico policy. How do you reconcile hostPort behavior with policy enforcement and node-local traffic needs?
+11. A production cluster shows widespread `kube-proxy` sync failures with `RouteLocalnet` errors. What underlying host network conditions, kernel module issues, or CNI integration problems do you inspect?
+12. In a multi-cluster gateway deployment, some clients intermittently hit stale DNS records. How do you debug DNS propagation versus service mesh gateway routing and ensure consistent global traffic distribution?
+13. A security incident reveals that a public service's NodePort is still reachable despite a firewall rule change. How do you audit service exposure, network policy coverage, and cloud provider load balancer settings?
+14. A cluster upgrade causes CoreDNS pods to restart due to memory OOMs. How do you determine whether the root cause is resource limit misconfiguration, high query cardinality, or a malformed external zone?
+15. A production outage results from a `DaemonSet` CNI plugin failing to roll out on new nodes. How do you handle the partial network bootstrap problem and bring the cluster back to a consistent state?
+16. A custom ingress class is deployed to support weighted traffic splitting. The application now fails on certain routes. How do you validate the ingress class implementation, annotation parsing, and backend service selection?
+17. A major internal service reports `503` errors only for clients that resolve through a VPN. How do you verify network overlay paths, service CIDR accessibility, and CNI routing rules across the VPN boundary?
+18. You discover that `NetworkPolicy` rules were applied with the wrong `podSelector`, blocking health probes. How do you safely test and apply the corrected policy in a live production cluster?
+19. A service mesh deployment is experiencing high latency due to Envoy sidecar DNS retries. How do you isolate the root cause between application DNS usage, mesh service discovery, and upstream cluster endpoint health?
+20. A production ingress controller host loses its `tls-cert` secret. What steps do you take to restore secure traffic and validate that no sessions are being served with expired credentials?
+21. During a blue-green promotion, you see 100% of traffic routed to the old version despite updated ingress weights. How do you debug the deployment path from ingress definition to backend cluster and rollback safely?
+22. A CSP compliance audit flags external DNS lookups from internal pods. How do you identify the responsible workloads and implement a production-safe DNS policy?
+23. A large enterprise cluster uses dual-stack networking and starts losing IPv6 connectivity after a node patch. What production checks do you perform to validate dual-stack CNI compatibility and service allocation?
+24. You are investigating an outage where `/etc/resolv.conf` on several pods contains stale cluster DNS addresses. Which kubelet and pod lifecycle events do you analyze to determine the cause?
+25. A production outage is triggered by a failed `PodDisruptionBudget` during network maintenance. How do you balance network upgrades with maintaining service availability?

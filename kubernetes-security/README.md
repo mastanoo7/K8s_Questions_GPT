@@ -1,0 +1,27 @@
+# Kubernetes Security Questions
+
+1. A financial services cluster reports unauthorized access to a privileged namespace via a leaked service account token. How do you investigate the scope, revoke access, and prevent future cross-namespace token exposure?
+2. Your enterprise cluster must comply with Pod Security Standards while running legacy workloads. How do you design an incremental hardening plan that avoids production outages and identifies the highest-risk violations?
+3. An operator upgrade introduces an admission controller that blocks ConfigMap creation for a critical service. How do you establish whether the failure is due to policy conflict, RBAC restriction, or webhook flakiness?
+4. A runtime security alert indicates a pod attempted to access `/var/run/docker.sock` in production. What remediation and platform-level controls do you enact to protect node-level boundaries?
+5. A service account used by CI/CD loses access to the kube-apiserver after a cluster migration. How do you diagnose token mounting, projected token expiration, and RBAC role binding changes in a live environment?
+6. Your security team discovers that namespace labels are being spoofed to bypass network policy isolation. How do you validate label immutability and enforce strong tenant boundaries?
+7. A production rollout of OPA/Gatekeeper policies causes several deployments to fail validation. How do you debug the rejected resources and safely adjust policies without opening a security gap?
+8. A compliance audit requires all egress traffic from certain namespaces to be audited and blocked by default. How do you implement this in Kubernetes and how do you handle existing traffic flows during the rollout?
+9. A node-level breach is suspected because a daemonset created a hostPath volume to write secrets. What security and operational actions do you take to contain the incident and remove the unauthorized workload?
+10. An administrator reports `Forbidden` errors when accessing the cluster API after RBAC roles were updated. How do you distinguish between role binding propagation, aggregated roles, and stale cache issues?
+11. A production outage occurs because a namespace-wide network policy accidentally blocked readiness probe traffic. How do you correct the policy and prevent similar probe failures in future deployments?
+12. A service mesh mTLS rollout in production fails because sidecars cannot establish own trust to root certificates. Which debug signals do you use for Istio control plane and workload sidecars?
+13. A high-risk workload requires strict file-system restrictions but the underlying container runtime does not support the desired pod security profile. What platform design changes do you recommend to preserve the security posture?
+14. A cloud provider rotates API credentials and the cluster lost access to external secret stores. How do you recover external secret retrieval and validate that service accounts and RBAC are still valid?
+15. A new admission webhook is denying pod creation due to a missing annotation in legacy manifests. How do you reconcile the webhook policy, manifest drift, and emergency exemptions in production?
+16. Your cluster uses projected service account tokens and one namespace experiences frequent `401 Unauthorized` failures. What production issue is most likely and how do you verify the token audience, expiration, and automated refresh behavior?
+17. A privileged daemonset takes ownership of a host network interface and triggers a security review. How do you assess whether the workload can be hardened or should be replaced to reduce attack surface?
+18. A security incident reveals secrets mounted in plain text to application pods. How do you design a mitigation plan that includes secret encryption, scoped access, and runtime detection for production workloads?
+19. A multi-tenant cluster is required to enforce FIPS compliance at the node and pod levels. What operational tradeoffs do you expect and how do you validate that FIPS restrictions do not break critical workloads?
+20. A network policy audit discovers that a default deny rule was missing from several namespaces. What is your remediation sequence and how do you enforce consistent policy guardrails across teams?
+21. A production environment has inconsistent Pod Security Admission enforcement across cluster regions. How do you reconcile enforcement mode, policy versions, and rollback criteria for a global rollout?
+22. A service mesh security incident involves mutual TLS between gateways and workloads failing only in one region. Which configuration, certificate, and trust chain checks do you perform?
+23. A critical discovery shows that certain `ClusterRole` permissions are overly broad for a shared platform operator. How do you safely refactor these roles without causing control plane or operator disruptions?
+24. A PCI audit requires all Kubernetes API audit events to be retained for 365 days. How do you design the audit pipeline and handle storage, performance, and log integrity constraints?
+25. A production cluster is configured with `HostPath` volumes for shared data and security must be strengthened. What alternative architecture do you propose and why is the current model problematic?

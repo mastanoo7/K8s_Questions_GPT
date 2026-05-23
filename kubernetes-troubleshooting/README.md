@@ -1,0 +1,27 @@
+# Kubernetes Troubleshooting Questions
+
+1. A production cluster reports `CrashLoopBackOff` on 50 application pods after a network policy change. How do you approach triage of the pod lifecycle, startup probes, and network connectivity in a live incident?
+2. A cloud provider notifies you of `OOMKilled` worker nodes in a managed node pool. How do you determine whether the source is a runaway container, kubelet eviction threshold, or benign burst workload?
+3. A `kubelet` on a critical node enters `Unknown` state and stops updating pod status. What evidence do you collect from systemd, kubelet logs, and node leases to understand the failure mode?
+4. During a deployment, a key service enters `Pending` because of a mysterious `Insufficient memory` error despite available node capacity. What investigation path do you use to uncover reserved resources, DaemonSet overhead, or scheduler miscalculation?
+5. A production outager reveals `Init` containers are failing after an image registry change. How do you evaluate image pull secrets, registry TLS trust, and container runtime connectivity in real time?
+6. A large-scale cluster shows `NodePressure` events only on older hardware in one region. What metrics and node conditions help you decide whether to retire the hardware or tune node allocatable resources?
+7. A stateful workload is stuck in `Terminating` because of a `Finalizer` on a PVC. What safe procedures do you follow to unblock the workload and preserve data integrity?
+8. A cluster experiences frequent `kube-apiserver` failovers with no obvious error logs. What control plane signals, HA proxy behavior, and network path issues do you inspect to isolate the root cause?
+9. A multi-tenant workload observes port conflict errors from `hostPort` services after a platform upgrade. How do you debug the collision and what platform rule changes are appropriate?
+10. A `CrashLoopBackOff` incident is caused by an application container starting successfully but failing liveness probes after 15 seconds. How do you distinguish application startup slowness from probe config issues under load?
+11. A Kubernetes cluster operator detects kubelet certificate expiration in production. How do you perform the rotation safely and ensure no worker nodes become unregistered during the process?
+12. A deployment rollback is blocked by stuck replica sets and orphaned pods. What steps do you take to restore a stable application state and verify the rollback action completed successfully?
+13. A `kubectl describe` reveals `Back-off restarting failed container` on a pod with no recent manifest changes. How do you establish whether the underlying cause is image corruption, volume mount errors, or runtime environment drift?
+14. A production cluster is failing to schedule pods because the API server returns `too many requests` during admission. What rate-limiting and webhook strategies do you apply to recover admission throughput.
+15. A customer-facing service is marked unhealthy by the load balancer while pods are `Running`. What layered checks do you perform on readiness probes, service endpoints, and ingress health checks?
+16. A kube-apiserver audit reveals mismatched object versions across caches after a control plane failover. What troubleshooting path do you take to validate etcd consistency and API watch delivery?
+17. A Kubernetes deployment uses `hostPath` volumes and a config change causes file permission failures in production. How do you troubleshoot the pod mount lifecycle and restore correct permissions without redeploying all workloads?
+18. A cluster experiences intermittent `NodeNotReady` messages during a rolling application rollout. How do you determine whether the root cause is workload resource usage, underlying kernel issues, or node maintenance events?
+19. A service logs show repeated `connection reset by peer` from Istio sidecars after a platform network policy change. How do you isolate whether the issue is in pod networking, sidecar proxy, or the upstream service?
+20. A memory leak in a control plane component leads to `OOMKilled` on the kube-controller-manager. What recovery and post-mortem analysis do you perform in a production environment?
+21. A production incident is traced to a stale endpoint on a headless service. How do you verify endpoint controller reconciliation and service selection behavior under enterprise load?
+22. A node reboot sequence leaves some pods in `ContainerCreating` for an extended period. Which kubelet and container runtime checks reveal why volume mounts or network setup are blocked?
+23. A critical stateful application cannot recover from a previous outage because PVCs remain in `Lost` state. What troubleshooting steps help you recover storage attachments and re-establish the StatefulSet?
+24. A cluster scale-up event reveals `Insufficient cpu` errors even though new nodes were added. What scheduler and resource allocation insights help you fix the mismatch between cluster capacity and actual scheduling decisions?
+25. A production monitoring alert triggers for `kube_pod_container_status_waiting_reason` on many pods. How do you prioritize which waiting reason, node, or namespace to troubleshoot first?

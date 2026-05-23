@@ -1,0 +1,27 @@
+# Kubernetes Storage Questions
+
+1. A StatefulSet serving a transactional database enters an unhealthy state due to repeated PVC binding failures after a storage class change. How do you debug the CSI driver logs, PV provisioning path, and storage backend quotas in a production environment?
+2. During a disaster recovery test, persistent volumes fail to attach on restored worker nodes. What cluster and storage subsystem signals do you inspect to distinguish kubelet attach/detach problems from backend storage availability issues?
+3. A production application experiences `OOMKilled` containers after storage performance throttling delays readiness probes. What is the root-cause hypothesis and which storage monitoring metrics are essential?
+4. Your cluster uses delayed volume expansion and a hotpatch breaks the `ResizeController`. How do you recover from the resulting stuck PVCs while maintaining data consistency for stateful workloads?
+5. A major outage is traced to a CSI driver crash loop on the storage control plane nodes. How do you approach diagnosing the controller and node plugin components in a distributed CSI deployment?
+6. A storage vendor reports intermittent `UNAVAILABLE` responses from the backend array causing PV mount failures. How do you isolate the Kubernetes attach/mount lifecycle from the backend storage health and driver compatibility?
+7. A compliance audit requires encrypted PVs, but your existing storage class does not support encryption in transit. What production migration strategy do you recommend for moving stateful workloads with minimal downtime?
+8. A production cluster sees PVC bound but pods remain in `Pending` with `AttachVolume` errors. Which Kubernetes and CSI events point to a node registration problem versus storage backend access denial?
+9. A PostgreSQL StatefulSet loses quorum after a node reboot and remaining replicas fail to mount volumes. How do you recover the database and ensure the storage layer remains consistent across the StatefulSet?
+10. The cluster autoscaler adds nodes but stateful workload pods are not rescheduled because PVs are stuck in `Terminating`. How do you detect and resolve the underlying finalizer or attachment issue?
+11. A production job writes tens of thousands of files and the storage backend exceeds IOPS limits, causing application errors. What tuning and architecture changes do you propose at the volume and workload level?
+12. A PVC is accidentally deleted in production, and the underlying PV is retained. What recovery steps do you take on the Kubernetes side, and how do you verify that data is restored correctly?
+13. A storage class misconfiguration causes volumes to provision with the wrong capacity. How do you correct the issue for a live enterprise workload without triggering a disruptive storage migration?
+14. You see persistent `FileSystemResizePending` warnings on a class of PVCs after changing the storage backend. What failure modes do you consider for the node filesystem resize versus volume expansion workflow?
+15. A CSI driver upgrade across hundreds of nodes is failing due to version skew between controller and node plugin. How do you roll back or coordinate the upgrade while avoiding pod eviction storms?
+16. A production database cluster cannot recover after a Kubernetes version bump because the new kubelet has stricter `volumeMounts` validation. How do you identify and remediate the manifests and storage configuration that now fail validation?
+17. A migration from block storage to file storage causes a StatefulSet to fail mount validation checks. How do you plan the cutover and troubleshoot the mount path differences in production?
+18. A storage incident begins with `MountVolume.SetUp failed for volume` and `device not found`. Which sequence of kubelet, CSI, and node-level checks do you perform first?
+19. A service outage is caused by high volume metadata latency on a cloud storage backend. How do you correlate storage backend performance to Kubernetes pod scheduling decisions and application SLO breaches?
+20. A stateful workload requires cross-zone persistent storage and the cluster is experiencing storage topology mismatch. How do you validate volume topology, node affinity, and scheduler constraints to restore correct placement?
+21. A production cluster is using `Retain` reclaim policy, but orphaned PVs accumulate. What operational controls do you implement to prevent storage leaks and maintain compliance?
+22. An operator deploys volume snapshots for backup and the snapshot classes are not compatible with the current CSI driver. How do you recover snapshot-based restore capability and validate backup integrity?
+23. A large application uses local persistent volumes for latency-sensitive data. After a node failure, pods cannot reschedule because the local volume references are lost. What high-availability patterns do you recommend for such workloads?
+24. The cluster experiences `ReadOnlyFileSystem` errors on PVCs after a failed storage backend failover. How do you determine whether the failure occurred in the volume attach path or in the underlying storage replication?
+25. In a production migration, you need to move from dynamic provisioning to static PVs without downtime. What steps do you take to preserve PVC bindings and avoid inconsistent volume claims?
